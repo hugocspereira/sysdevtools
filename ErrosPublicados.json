@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "geradoEm": "2026-12-02 10:59",
+  "geradoEm": "2026-12-02 17:55",
   "erros": [
     {
       "id": 5,
@@ -11,14 +11,15 @@
       "padroes": "*Erro 18*\n*(18) Erro a receber ficheiros*\n*Erro a receber ficheiros*",
       "sintoma": "Ao sincronizar, o terminal ou o log indica \"Erro 18 Erro a receber ficheiros!\" e a sincronização não fica concluída.",
       "causa": "O código 18 é genérico: indica que houve um problema ao receber ou integrar um ficheiro na sincronização, mas pode ter várias causas. A causa concreta costuma estar descrita na mensagem de erro que acompanha o 18 (por exemplo, um campo obrigatório vazio num documento).",
-      "despistes": "1. Aceder ao MIS Communicator, clicar no botão das \"Definições\", depois opção \"View Log Database\". Na parte inferior dessa janela, na \"Query\", pode acrescentar \"and Terminal=x\" (sendo x o número do terminal) e fazer \"Execute Query\".\n\n2. Alternativa, com maior detalhe, pode consultar na tabela MSLOG do MSS, filtrar por LOGSTS = 1 (Erro) filtrar o terminal (LOGTER), o utilizador (LOGUSR) e a mensagem completa (LOGOBS), ordenando por LOGSTP descendente.\n\n3. No Sysdev Tools, menu MSS > Sincronização, ver se existem ficheiros pendentes marcados a vermelho (campos obrigatórios em falta) e qual o documento e o campo (neste caso, pode ainda, não estar a validar todos os campos obrigatórios)\n\n4. Confirmar que o terminal tem ligação ao PC/servidor durante a sincronização.",
+      "despistes": "1. Aceder ao MIS Communicator, clicar no botão das \"Definições\", depois opção \"View Log Database\". Na parte inferior dessa janela, na \"Query\", pode acrescentar \"and Terminal=x\" (sendo x o número do terminal) e fazer \"Execute Query\" e ver se consta alguma mensagem que lhe leve a perceber o motivo.\n\n2. Alternativa, com maior detalhe, pode consultar na tabela MSLOG do MSS, filtrar por LOGSTS = 1 (Erro) filtrar o terminal (LOGTER), o utilizador (LOGUSR) e a mensagem completa (LOGOBS), ordenando por LOGSTP descendente.\n\n3. No Sysdev Tools, menu MSS > Sincronização, ver se existem ficheiros pendentes marcados a vermelho (campos obrigatórios em falta) e qual o documento e o campo (neste caso, pode ainda, não estar a validar todos os campos obrigatórios)\n\n4. Existe ainda uma outra situação, que ocorre esporadicamente, no MIS nem na base de dados do MSS aparece qualquer mensagem de erro, neste caso, aceda aos Processos do Windows, ficam lá por vezes, exe's \"pendurados\", nomeadamente o ToPc.exe e o ToPDA.exe, se for o caso, deverá terminar processos e voltar a sincronizar.\n\n5. Confirmar que o terminal tem ligação ao PC/servidor durante a sincronização.",
       "solucao": "Caso seja campos obrigatórios, certamente terá de editar o ficheiro no qual tem falta dessa informação e sincronizar, ter atenção, verificar se no ERP esse campo está por preencher.",
       "nivelSolucao": "Parceiro",
-      "quandoEscalar": "Sempre que o erro 18 apareça. Enviar a mensagem completa (do terminal ou da MSLOG), o número do terminal e, se existir, o nome do ficheiro .SDF pendente.",
+      "quandoEscalar": "Sempre que o erro 18 apareça. Enviar se possível, a mensagem completa (do terminal ou da MSLOG), o número do terminal e, se existir, o nome do ficheiro .SDF pendente.",
+      "linkKb": "https://msssupport.sysdevmobile.com/portal/pt/kb/articles/o-que-fazer-qunado-obtenho-erro-18-no-terminal",
       "notas": "",
       "estado": "Publicado",
       "criadoEm": "2026-12-02 10:34",
-      "atualizadoEm": "2026-12-02 10:59"
+      "atualizadoEm": "2026-12-02 17:55"
     }
   ]
 }
