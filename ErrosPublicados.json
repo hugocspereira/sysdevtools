@@ -1,24 +1,24 @@
 {
   "versao": 1,
-  "geradoEm": "2026-11-30 19:18",
+  "geradoEm": "2026-12-02 10:59",
   "erros": [
     {
-      "id": 1,
-      "titulo": "Msg 536 — Invalid length parameter passed to the RIGHT function",
-      "categoria": "SQL / Mapeamentos",
+      "id": 5,
+      "titulo": "Erro (18) \"Erro a receber ficheiros\" na sincronização",
+      "categoria": "Sincronização",
       "produto": "MSS",
-      "erp": "Sage 50",
-      "padroes": "Msg 536\nInvalid length parameter passed to the RIGHT function",
-      "sintoma": "Ao executar a query de uma tabela (por exemplo ART) aparece o erro 536 no SSMS ou no MSS.",
-      "causa": "A expressão do campo ACL usa Right('[IVAREGIME]', charindex('.', reverse('[IVAREGIME]'))-1). Se o regime de IVA não tiver um ponto (valor vazio, ou no SSMS o texto literal '[IVAREGIME]'), o charindex devolve 0 e o RIGHT recebe um comprimento negativo.",
-      "despistes": "No SSMS: em Mapeamentos > Ver query completa, marcar \"Pronta para o SSMS\" (declara @IVAREGIME).\nNo BackOffice do MSS: Configuração de Terminais > Configuração Avançada > Produtos > separador Listas: confirmar que o campo \"Regime de IVA na ficha do artigo\" está preenchido.\nConfirmar que o regime existe no ERP: SELECT DISTINCT TaxRegionID FROM TaxTable WHERE TaxGroupID = 'IVA'",
-      "solucao": "Preencher ou corrigir o campo \"Regime de IVA na ficha do artigo\" no BackOffice do MSS com o regime correto. Se o erro só acontece no SSMS, declarar @IVAREGIME com o valor que está no BackOffice.",
+      "erp": "",
+      "padroes": "*Erro 18*\n*(18) Erro a receber ficheiros*\n*Erro a receber ficheiros*",
+      "sintoma": "Ao sincronizar, o terminal ou o log indica \"Erro 18 Erro a receber ficheiros!\" e a sincronização não fica concluída.",
+      "causa": "O código 18 é genérico: indica que houve um problema ao receber ou integrar um ficheiro na sincronização, mas pode ter várias causas. A causa concreta costuma estar descrita na mensagem de erro que acompanha o 18 (por exemplo, um campo obrigatório vazio num documento).",
+      "despistes": "1. Aceder ao MIS Communicator, clicar no botão das \"Definições\", depois opção \"View Log Database\". Na parte inferior dessa janela, na \"Query\", pode acrescentar \"and Terminal=x\" (sendo x o número do terminal) e fazer \"Execute Query\".\n\n2. Alternativa, com maior detalhe, pode consultar na tabela MSLOG do MSS, filtrar por LOGSTS = 1 (Erro) filtrar o terminal (LOGTER), o utilizador (LOGUSR) e a mensagem completa (LOGOBS), ordenando por LOGSTP descendente.\n\n3. No Sysdev Tools, menu MSS > Sincronização, ver se existem ficheiros pendentes marcados a vermelho (campos obrigatórios em falta) e qual o documento e o campo (neste caso, pode ainda, não estar a validar todos os campos obrigatórios)\n\n4. Confirmar que o terminal tem ligação ao PC/servidor durante a sincronização.",
+      "solucao": "Caso seja campos obrigatórios, certamente terá de editar o ficheiro no qual tem falta dessa informação e sincronizar, ter atenção, verificar se no ERP esse campo está por preencher.",
       "nivelSolucao": "Parceiro",
-      "quandoEscalar": "Se o campo está preenchido corretamente e o erro continua.",
+      "quandoEscalar": "Sempre que o erro 18 apareça. Enviar a mensagem completa (do terminal ou da MSLOG), o número do terminal e, se existir, o nome do ficheiro .SDF pendente.",
       "notas": "",
       "estado": "Publicado",
-      "criadoEm": "2026-11-30 17:30",
-      "atualizadoEm": "2026-11-30 19:18"
+      "criadoEm": "2026-12-02 10:34",
+      "atualizadoEm": "2026-12-02 10:59"
     }
   ]
 }
